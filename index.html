@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Arial, sans-serif; background: pink; overflow:hidden; }
+  .page { display:none; height:100vh; width:100vw; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; }
+  h1 { font-size:2.5em; margin-bottom:20px; }
+  p { font-size:1.2em; margin-bottom:20px; }
+  button { padding:10px 20px; font-size:1em; border:none; border-radius:8px; cursor:pointer; background:#ff66b2; color:white; }
+  button:hover { background:#ff3399; }
+
+  /* Flower animation */
+  .flower { position:absolute; font-size:2em; animation: float 5s linear infinite; }
+  @keyframes float {
+    0% { transform:translateY(100vh) scale(0.5); opacity:0; }
+    50% { opacity:1; }
+    100% { transform:translateY(-10vh) scale(1); opacity:0; }
+  }
+
+  /* Cake */
+  .cake-wrapper { position: relative; display: inline-block; margin-bottom: 20px; }
+  .plate { width: 200px; height: 20px; background: #ddd; border-radius: 50%; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); }
+  .cake { width: 150px; height: 100px; background: #d2691e; border-radius: 0 0 10px 10px; position: relative; }
+  .icing { width: 150px; height: 20px; background: pink; border-radius: 10px 10px 0 0; position: absolute; top: 0; }
+  .icing-drip { width: 20px; height: 15px; background: pink; border-radius: 50%; position: absolute; bottom: -10px; }
+  .icing-drip:nth-child(1) { left: 20px; }
+  .icing-drip:nth-child(2) { left: 60px; }
+  .icing-drip:nth-child(3) { left: 100px; }
+  .candle { width: 10px; height: 40px; background: yellow; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); }
+  .flame { width: 14px; height: 14px; background: orange; border-radius: 50%; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); animation: flicker 0.5s infinite alternate; }
+  @keyframes flicker {
+    from { transform:translateX(-50%) scale(1); }
+    to { transform:translateX(-50%) scale(1.2); }
+  }
+
+  /* Gift box - professional look */
+  .gift {
+    width:150px;
+    height:150px;
+    background: linear-gradient(to bottom, #add8e6, #87ceeb);
+    position:relative;
+    cursor:pointer;
+    border:3px solid #0a3d62;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+  }
+  .gift-lid {
+    width:150px;
+    height:40px;
+    background: linear-gradient(to bottom, #4682b4, #4169e1);
+    position:absolute;
+    top:0;
+    left:0;
+    transition: all 0.5s ease;
+  }
+  .gift.open .gift-lid {
+    transform:translateY(-60px) rotate(10deg);
+  }
+  .ribbon-vertical {
+    width:20px;
+    height:100%;
+    background: linear-gradient(to bottom, #ff4d4d, #cc0000);
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+  }
+  .ribbon-horizontal {
+    width:100%;
+    height:20px;
+    background: linear-gradient(to right, #ff4d4d, #cc0000);
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+  }
+  .bow {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ff4d4d, #cc0000);
+    border-radius: 50%;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    animation: fall 3s linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Floating emojis for locked page */
+  .float-emoji { position:absolute; font-size:2em; animation: float 6s linear infinite; }
+</style>
+</head>
+<body>
+
+<!-- Page 0: Locked Screen -->
+<div class="page" id="page0" style="display:flex;">
+  <h1>🔒 This surprise will unlock on 12 August 2025 🎉</h1>
+</div>
+
+<!-- Page 1 -->
+<div class="page" id="page1">
+  <h1>💐 Surprise! 🌸</h1>
+  <p>Let’s start</p>
+  <button onclick="nextPage(2)">Continue</button>
+</div>
+
+<!-- Page 2 Flowers -->
+<div class="page" id="page2">
+  <h1>🌸 Some flowers for you🌹💐🌷🌻</h1>
+  <p>Enjoy your floral surprise!</p>
+  <button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- Page 3 Cake -->
+<div class="page" id="page3">
+  <div class="cake-wrapper" onclick="blowCandles()">
+    <div class="plate"></div>
+    <div class="cake">
+      <div class="icing"></div>
+      <div class="icing-drip"></div>
+      <div class="icing-drip"></div>
+      <div class="icing-drip"></div>
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+  </div>
+  <p>Tap the cake to blow out the candles 🎂</p>
+  <button onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- Page 4 Birthday Wish -->
+<div class="page" id="page4">
+  <h1>💖 Happy Birthday, Shristy!</h1>
+  <p>Wishing you joy, laughter, and endless happiness today and always.</p>
+  <button onclick="nextPage(5)">Next</button>
+</div>
+
+<!-- Page 5 Thank You -->
+<div class="page" id="page5">
+  <h1>🙏 Thank you, that’s all 💖</h1>
+  <p>and also tap the gift on the next page and wait for few second.</p>
+  <button onclick="nextPage(6)">Next</button>
+</div>
+
+<!-- Page 6 Gift -->
+<div class="page" id="page6">
+  <div class="gift" onclick="openGift()">
+    <div class="gift-lid"></div>
+    <div class="ribbon-vertical"></div>
+    <div class="ribbon-horizontal"></div>
+    <div class="bow"></div>
+  </div>
+  <p id="giftMessage"></p>
+  <div id="giftContent"></div>
+  <button onclick="window.close()">End</button>
+</div>
+
+<script>
+let currentPage = 0;
+let flowerInterval;
+
+function nextPage(n) {
+  document.getElementById(`page${currentPage}`).style.display = "none";
+  document.getElementById(`page${n}`).style.display = "flex";
+  currentPage = n;
+
+  if (flowerInterval) { clearInterval(flowerInterval); }
+  document.querySelectorAll(".flower, .balloon, .confetti, .float-emoji").forEach(el => el.remove());
+
+  if (n === 2) {
+    flowerInterval = setInterval(spawnFlowers, 500);
+    setTimeout(() => {
+      document.querySelector("#page2 button").style.display = "inline-block";
+    }, 2000);
+  }
+}
+
+function spawnFlowers() {
+  let f = document.createElement("div");
+  f.className = "flower";
+  f.textContent = "🌸💐🌷🌻🎂";
+  f.style.left = Math.random()*100 + "vw";
+  f.style.animationDuration = (3 + Math.random()*5) + "s";
+  document.getElementById("page2").appendChild(f);
+  setTimeout(()=>f.remove(), 8000);
+}
+
+function blowCandles() {
+  document.querySelector(".flame").style.display = "none";
+  for (let i=0; i<10; i++) {
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random()*100 + "vw";
+    b.style.background = ["red","blue","green","yellow","purple"][Math.floor(Math.random()*5)];
+    document.getElementById("page3").appendChild(b);
+    setTimeout(()=>b.remove(), 5000);
+  }
+}
+
+function openGift() {
+  document.querySelector(".gift").classList.add("open");
+  document.getElementById("giftMessage").textContent = "Here’s a little surprise for you...";
+  document.getElementById("giftContent").innerHTML = `<iframe src="https://www.youtube.com/embed/SXHMnicI6Pg?autoplay=1&playsinline=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  launchConfetti();
+}
+
+function launchConfetti() {
+  for (let i = 0; i < 100; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.background = ["#ff0", "#0f0", "#0ff", "#f0f", "#f00", "#00f"][Math.floor(Math.random()*6)];
+    c.style.left = Math.random()*100 + "vw";
+    c.style.top = "-10px";
+    c.style.animationDuration = (2 + Math.random()*3) + "s";
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// Floating emojis for locked page
+function spawnEmojis() {
+  const emojis = ["🎈","🌸","💐"];
+  let e = document.createElement("div");
+  e.className = "float-emoji";
+  e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left = Math.random()*100 + "vw";
+  e.style.animationDuration = (4 + Math.random()*4) + "s";
+  document.getElementById("page0").appendChild(e);
+  setTimeout(()=>e.remove(), 8000);
+}
+
+const unlockDate = new Date("2025-08-11T00:00:00").getTime();
+if (Date.now() >= unlockDate) {
+  document.getElementById("page0").style.display = "none";
+  document.getElementById("page1").style.display = "flex";
+  currentPage = 1;
+} else {
+  document.getElementById("page0").style.display = "flex";
+  setInterval(spawnEmojis, 500);
+}
+</script>
+
+</body>
+</html>
